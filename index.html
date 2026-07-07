@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncChat - 실시간 멀티 테마 채팅</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+    <!-- Welcome / Username Setup Modal -->
+    <div id="setup-modal" class="modal-overlay">
+        <div class="setup-card">
+            <div class="setup-header">
+                <i class="fa-solid fa-comments chat-logo-icon"></i>
+                <h2>SyncChat 시작하기</h2>
+                <p>실시간 채팅에 사용할 닉네임을 설정해주세요.</p>
+            </div>
+            <div class="setup-body">
+                <div class="input-group">
+                    <label for="username-input">닉네임</label>
+                    <input type="text" id="username-input" placeholder="닉네임을 입력하세요..." maxlength="15">
+                </div>
+                <div class="avatar-selector">
+                    <label>아바타 선택</label>
+                    <div class="avatar-grid" id="avatar-grid">
+                        <!-- Generated dynamically by JS -->
+                    </div>
+                </div>
+                <button id="join-btn" class="primary-btn">채팅방 입장하기</button>
+            </div>
+            <div class="setup-footer">
+                <p><i class="fa-solid fa-info-circle"></i> 브라우저의 다른 탭을 열면 실시간으로 서로 채팅할 수 있습니다!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div id="image-modal" class="modal-overlay" style="display: none;">
+        <div class="image-modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modal-img" src="" alt="Zoomed Image">
+            <a id="download-img-btn" href="#" download="chat-image.png" class="download-btn">
+                <i class="fa-solid fa-download"></i> 다운로드
+            </a>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        
+        <!-- EXCEL RIBBON & TABS (Visible only in Excel Theme) -->
+        <div class="excel-ribbon-container">
+            <div class="excel-window-title">
+                <img src="https://img.icons8.com/color/48/microsoft-excel-2019.png" alt="Excel Icon" class="excel-title-icon">
+                <span>Book1.xlsx - Microsoft Excel</span>
+            </div>
+            <div class="excel-tabs">
+                <span class="excel-tab active">홈</span>
+                <span class="excel-tab">삽입</span>
+                <span class="excel-tab">페이지 레이아웃</span>
+                <span class="excel-tab">수식</span>
+                <span class="excel-tab">데이터</span>
+                <span class="excel-tab">검토</span>
+                <span class="excel-tab">보기</span>
+                <span class="excel-tab">도움말</span>
+            </div>
+            <div class="excel-ribbon">
+                <div class="ribbon-group">
+                    <div class="ribbon-buttons">
+                        <button class="ribbon-btn"><i class="fa-solid fa-clipboard"></i><span>붙여넣기</span></button>
+                        <div class="ribbon-subgroup">
+                            <button class="ribbon-btn-sm"><i class="fa-solid fa-scissors"></i> 잘라내기</button>
+                            <button class="ribbon-btn-sm"><i class="fa-solid fa-copy"></i> 복사</button>
+                        </div>
+                    </div>
+                    <span class="group-label">클립보드</span>
+                </div>
+                <div class="ribbon-group">
+                    <div class="ribbon-row">
+                        <select class="excel-select"><option>맑은 고딕</option></select>
+                        <select class="excel-select-sm"><option>11</option></select>
+                        <button class="ribbon-btn-sm bold">가</button>
+                        <button class="ribbon-btn-sm italic"><i>가</i></button>
+                        <button class="ribbon-btn-sm underline"><u>가</u></button>
+                    </div>
+                    <div class="ribbon-row mt-5">
+                        <button class="ribbon-btn-sm"><i class="fa-solid fa-border-all"></i></button>
+                        <button class="ribbon-btn-sm"><i class="fa-solid fa-paint-roller"></i></button>
+                        <button class="ribbon-btn-sm"><i class="fa-solid fa-font"></i></button>
+                    </div>
+                    <span class="group-label">글꼴</span>
+                </div>
+                <div class="ribbon-group">
+                    <div class="ribbon-row">
+                        <button class="ribbon-btn-sm"><i class="fa-solid fa-align-left"></i></button>
+                        <button class="ribbon-btn-sm"><i class="fa-solid fa-align-center"></i></button>
+                        <button class="ribbon-btn-sm"><i class="fa-solid fa-align-right"></i></button>
+                    </div>
+                    <div class="ribbon-row mt-5">
+                        <button class="ribbon-btn-text">병합하고 가운데 맞춤</button>
+                    </div>
+                    <span class="group-label">맞춤</span>
+                </div>
+                <div class="ribbon-group">
+                    <div class="ribbon-row">
+                        <select class="excel-select"><option>일반</option></select>
+                    </div>
+                    <div class="ribbon-row mt-5">
+                        <button class="ribbon-btn-sm"><i class="fa-solid fa-dollar-sign"></i></button>
+                        <button class="ribbon-btn-sm"><i class="fa-solid fa-percent"></i></button>
+                        <button class="ribbon-btn-sm">.00</button>
+                    </div>
+                    <span class="group-label">표시 형식</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-comments"></i>
+                <h1>SyncChat <span class="badge">LIVE</span></h1>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Theme Switcher -->
+                <div class="theme-selector">
+                    <button class="theme-btn active" data-theme="light" title="화이트 테마">
+                        <i class="fa-solid fa-sun"></i> <span>화이트</span>
+                    </button>
+                    <button class="theme-btn" data-theme="dark" title="블랙 테마">
+                        <i class="fa-solid fa-moon"></i> <span>블랙</span>
+                    </button>
+                    <button class="theme-btn" data-theme="excel" title="엑셀 시트 테마">
+                        <i class="fa-solid fa-table"></i> <span>엑셀</span>
+                    </button>
+                </div>
+
+                <!-- Current User Info -->
+                <div class="current-user-info" id="user-info-display">
+                    <!-- Set by JS -->
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="app-body">
+            <!-- Sidebar for Channels and Active Users -->
+            <aside class="app-sidebar">
+                <!-- Chat Rooms Section -->
+                <div class="sidebar-section">
+                    <h3><i class="fa-solid fa-hashtag"></i> 대화 채널</h3>
+                    <ul class="channel-list" id="channel-list">
+                        <li class="channel-item active" data-room="general">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <span>일반 대화방</span>
+                        </li>
+                        <li class="channel-item" data-room="lounge">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <span>자유 라운지</span>
+                        </li>
+                        <li class="channel-item" data-room="qna">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <span>질문 & 답변</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Active Users List -->
+                <div class="sidebar-section">
+                    <h3><i class="fa-solid fa-users"></i> 접속 중인 유저 (<span id="user-count">0</span>)</h3>
+                    <ul class="user-list" id="user-list">
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Tip Card -->
+                <div class="sidebar-section tip-box">
+                    <h4>💡 실시간 테스트 팁</h4>
+                    <p>브라우저의 <strong>새 탭(Ctrl+T)</strong>을 열어서 접속하시면 두 개의 창에서 실시간으로 대화하고 이미지를 주고받을 수 있습니다!</p>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-area">
+                <!-- EXCEL FORMULA BAR (Visible only in Excel Theme) -->
+                <div class="excel-formula-bar-container">
+                    <div class="excel-cell-address" id="excel-cell-address">C1</div>
+                    <div class="excel-formula-icon">fx</div>
+                    <div class="excel-formula-input-wrapper">
+                        <input type="text" id="excel-formula-input" placeholder="수식 입력줄 (여기에 메시지를 입력해도 전송됩니다)">
+                    </div>
+                </div>
+
+                <!-- Excel Sheet Labels (Column Headers) -->
+                <div class="excel-headers" id="excel-headers">
+                    <div class="excel-row-num-header"></div>
+                    <div class="excel-col-header time-col" style="width: 100px;">A (시간)</div>
+                    <div class="excel-col-header sender-col" style="width: 150px;">B (보낸사람)</div>
+                    <div class="excel-col-header content-col">C (메시지 내용)</div>
+                    <div class="excel-col-header status-col" style="width: 100px;">D (상태)</div>
+                </div>
+
+                <!-- Message List Container -->
+                <div class="messages-container" id="messages-container">
+                    <!-- Messages will be injected here -->
+                    <div class="welcome-banner">
+                        <h3>SyncChat에 오신 것을 환영합니다!</h3>
+                        <p>메시지를 보내고, 이미지를 첨부하고, 이모티콘을 사용하여 대화해보세요.</p>
+                    </div>
+                </div>
+
+                <!-- Chat Input Controls -->
+                <div class="chat-input-area">
+                    <!-- Typing Indicator -->
+                    <div id="typing-indicator" class="typing-indicator" style="display: none;">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <small id="typing-text">누군가 입력 중...</small>
+                    </div>
+
+                    <!-- Input Toolbar -->
+                    <div class="input-toolbar">
+                        <div class="toolbar-left">
+                            <!-- Image Upload Button -->
+                            <button type="button" id="img-upload-btn" class="tool-btn" title="이미지 전송">
+                                <i class="fa-regular fa-image"></i>
+                                <input type="file" id="image-file-input" accept="image/*" style="display: none;">
+                            </button>
+                            <!-- Emoji Button -->
+                            <button type="button" id="emoji-btn" class="tool-btn" title="이모티콘">
+                                <i class="fa-regular fa-face-smile"></i>
+                            </button>
+
+                            <!-- Attachment preview indicator -->
+                            <div id="attachment-preview" class="attachment-preview" style="display: none;">
+                                <div class="preview-thumbnail-container">
+                                    <img id="preview-thumbnail" src="" alt="Preview">
+                                    <button type="button" id="remove-attachment-btn" class="remove-btn">&times;</button>
+                                </div>
+                                <span id="attachment-name">image.png</span>
+                            </div>
+                        </div>
+                        <div class="toolbar-right">
+                            <span class="text-counter" id="text-counter">0 / 500</span>
+                        </div>
+                    </div>
+
+                    <!-- Emoji Picker Panel (Hidden by default) -->
+                    <div id="emoji-picker" class="emoji-picker" style="display: none;">
+                        <div class="emoji-picker-header">
+                            <input type="text" id="emoji-search" placeholder="이모지 검색...">
+                            <span id="close-emoji-picker">&times;</span>
+                        </div>
+                        <div class="emoji-tabs">
+                            <span class="emoji-tab active" data-group="smileys">😀 표정</span>
+                            <span class="emoji-tab" data-group="animals">🐱 동물</span>
+                            <span class="emoji-tab" data-group="food">🍔 음식</span>
+                            <span class="emoji-tab" data-group="activities">⚽ 활동</span>
+                            <span class="emoji-tab" data-group="objects">💡 물건</span>
+                            <span class="emoji-tab" data-group="flags">🚩 국기</span>
+                        </div>
+                        <div class="emoji-list" id="emoji-list">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Main Input Form -->
+                    <form id="chat-form" class="chat-form">
+                        <textarea id="chat-input" placeholder="메시지를 입력하세요... (Shift+Enter로 줄바꿈)" rows="1" maxlength="500"></textarea>
+                        <button type="submit" id="send-btn" class="send-btn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Notification Sound -->
+    <audio id="notif-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav" preload="auto"></audio>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>

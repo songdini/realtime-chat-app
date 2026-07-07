@@ -1,0 +1,1362 @@
+/* CSS Variable declarations for different themes */
+:root {
+    /* Font selection */
+    --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'Fira Code', monospace;
+    
+    /* Layout constants */
+    --sidebar-width: 280px;
+    --header-height: 70px;
+    --excel-ribbon-height: 0px; /* Overwritten in excel theme */
+    --excel-formula-height: 0px; /* Overwritten in excel theme */
+    --transition-speed: 0.3s;
+}
+
+/* Light Theme Variables */
+.theme-light {
+    --bg-app: #f4f6f9;
+    --bg-panel: #ffffff;
+    --bg-active: #eef2ff;
+    --border-color: #e2e8f0;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-on-primary: #ffffff;
+    
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #e0e7ff;
+    
+    --msg-self-bg: #4f46e5;
+    --msg-self-text: #ffffff;
+    --msg-other-bg: #f1f5f9;
+    --msg-other-text: #1e293b;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    
+    --scrollbar-track: #f1f5f9;
+    --scrollbar-thumb: #cbd5e1;
+}
+
+/* Dark Theme Variables */
+.theme-dark {
+    --bg-app: #0b0f19;
+    --bg-panel: #111827;
+    --bg-active: #1f2937;
+    --border-color: #374151;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --text-on-primary: #ffffff;
+    
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-light: #312e81;
+    
+    --msg-self-bg: #6366f1;
+    --msg-self-text: #ffffff;
+    --msg-other-bg: #1f2937;
+    --msg-other-text: #f9fafb;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.18);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+    
+    --scrollbar-track: #1f2937;
+    --scrollbar-thumb: #4b5563;
+}
+
+/* Excel Theme Variables */
+.theme-excel {
+    --font-primary: 'Segoe UI', Calibri, Arial, sans-serif;
+    --bg-app: #e1dfdd;
+    --bg-panel: #ffffff;
+    --bg-active: #e2f0d9;
+    --border-color: #d1d1d1;
+    --text-primary: #333333;
+    --text-secondary: #595959;
+    --text-on-primary: #ffffff;
+    
+    --primary-color: #107c41; /* Microsoft Excel Green */
+    --primary-hover: #0b592e;
+    --primary-light: #e1f5fe;
+    
+    --msg-self-bg: transparent;
+    --msg-self-text: #333333;
+    --msg-other-bg: transparent;
+    --msg-other-text: #333333;
+    
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    
+    --scrollbar-track: #f3f3f3;
+    --scrollbar-thumb: #c8c8c8;
+}
+
+/* Reset and Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* App Layout */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header Styles */
+.app-header {
+    height: var(--header-height);
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    z-index: 10;
+    box-shadow: var(--shadow-sm);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.logo i {
+    font-size: 24px;
+    color: var(--primary-color);
+}
+.logo h1 {
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.badge {
+    background-color: #ef4444;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 9999px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Theme Selector */
+.theme-selector {
+    display: flex;
+    background-color: var(--bg-app);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+.theme-btn {
+    background: none;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+.theme-btn:hover {
+    color: var(--text-primary);
+}
+.theme-btn.active {
+    background-color: var(--bg-panel);
+    color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+}
+
+/* User Display in Header */
+.current-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 15px;
+    border-left: 1px solid var(--border-color);
+}
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    border: 1px solid var(--border-color);
+}
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+.user-name-display {
+    font-size: 14px;
+    font-weight: 600;
+}
+.user-role-display {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* App Body and Workspace */
+.app-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sidebar Styles */
+.app-sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 24px;
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+.sidebar-section h3 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.channel-list, .user-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.channel-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+.channel-item:hover {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+}
+.channel-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.user-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+.user-item-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    background-color: var(--bg-app);
+}
+.user-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981; /* Green for online */
+    margin-left: auto;
+}
+.user-status-dot.typing {
+    background-color: var(--primary-color);
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+.tip-box {
+    margin-top: auto;
+    background-color: var(--bg-app);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+.tip-box h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+.tip-box p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Chat Area Layout */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-panel);
+    position: relative;
+}
+
+/* Messages container */
+.messages-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: var(--bg-app);
+    border-radius: 16px;
+    border: 1px dashed var(--border-color);
+    margin: 20px auto;
+    max-width: 500px;
+}
+.welcome-banner h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+.welcome-banner p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Message styling: Standard Speeches Bubble (Light/Dark) */
+.message-wrapper {
+    display: flex;
+    gap: 12px;
+    max-width: 75%;
+    align-self: flex-start;
+}
+.message-wrapper.self {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.message-content-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.message-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+.message-wrapper.self .message-info {
+    flex-direction: row-reverse;
+}
+.message-sender {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.message-time {
+    font-size: 11px;
+}
+
+.message-bubble {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+    box-shadow: var(--shadow-sm);
+    white-space: pre-wrap;
+}
+
+.message-wrapper.self .message-bubble {
+    background-color: var(--msg-self-bg);
+    color: var(--msg-self-text);
+    border-top-right-radius: 4px;
+}
+.message-wrapper.other .message-bubble {
+    background-color: var(--msg-other-bg);
+    color: var(--msg-other-text);
+    border-top-left-radius: 4px;
+}
+
+/* Message Attachment Styling */
+.message-image {
+    max-width: 300px;
+    max-height: 200px;
+    border-radius: 12px;
+    cursor: zoom-in;
+    margin-top: 4px;
+    display: block;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: opacity 0.2s;
+}
+.message-image:hover {
+    opacity: 0.9;
+}
+
+/* System messages */
+.message-system {
+    align-self: center;
+    background-color: var(--bg-app);
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+/* Typing Indicator Styling */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background-color: var(--bg-app);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    align-self: flex-start;
+    margin-left: 24px;
+    margin-bottom: 8px;
+    animation: fadeIn 0.3s;
+}
+.typing-indicator span {
+    width: 6px;
+    height: 6px;
+    background-color: var(--text-secondary);
+    border-radius: 50%;
+    animation: typingPulse 1.2s infinite ease-in-out;
+}
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+.typing-indicator small {
+    margin-left: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* Chat Input Controls Area */
+.chat-input-area {
+    padding: 16px 24px 24px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-panel);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+.input-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.tool-btn {
+    background: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 18px;
+    transition: all 0.2s;
+}
+.tool-btn:hover {
+    background-color: var(--bg-app);
+    color: var(--primary-color);
+}
+
+/* Text attachment preview */
+.attachment-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 4px 4px;
+    background-color: var(--bg-app);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 12px;
+    max-width: 250px;
+}
+.preview-thumbnail-container {
+    position: relative;
+    width: 32px;
+    height: 32px;
+}
+.preview-thumbnail-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.preview-thumbnail-container .remove-btn {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#attachment-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-primary);
+    max-width: 150px;
+}
+
+.text-counter {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* Chat Input Form */
+.chat-form {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+}
+.chat-form textarea {
+    flex: 1;
+    background-color: var(--bg-app);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: none;
+    max-height: 120px;
+    outline: none;
+    transition: border-color 0.2s, background-color var(--transition-speed);
+}
+.chat-form textarea:focus {
+    border-color: var(--primary-color);
+    background-color: var(--bg-panel);
+}
+
+.send-btn {
+    background-color: var(--primary-color);
+    color: var(--text-on-primary);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+.send-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+.send-btn:active {
+    transform: translateY(0);
+}
+
+/* Emoji Picker Panel */
+.emoji-picker {
+    position: absolute;
+    bottom: 90px;
+    left: 24px;
+    width: 320px;
+    height: 380px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    animation: slideUp 0.2s ease-out;
+}
+
+.emoji-picker-header {
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+.emoji-picker-header input {
+    flex: 1;
+    background-color: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    outline: none;
+    color: var(--text-primary);
+}
+#close-emoji-picker {
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 0 4px;
+}
+#close-emoji-picker:hover {
+    color: var(--text-primary);
+}
+
+.emoji-tabs {
+    display: flex;
+    overflow-x: auto;
+    padding: 6px;
+    gap: 4px;
+    border-bottom: 1px solid var(--border-color);
+    scrollbar-width: none; /* Firefox */
+}
+.emoji-tabs::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+.emoji-tab {
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--text-secondary);
+}
+.emoji-tab:hover {
+    background-color: var(--bg-app);
+}
+.emoji-tab.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.emoji-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    justify-items: center;
+}
+.emoji-item {
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.1s;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+}
+.emoji-item:hover {
+    transform: scale(1.25);
+    background-color: var(--bg-app);
+}
+
+/* Modals Overlay & Content */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s;
+}
+
+.setup-card {
+    background-color: var(--bg-panel);
+    border-radius: 20px;
+    width: 420px;
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.setup-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+.chat-logo-icon {
+    font-size: 48px;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+.setup-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.setup-header p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.setup-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.input-group label, .avatar-selector label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+.input-group input {
+    background-color: var(--bg-app);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.input-group input:focus {
+    border-color: var(--primary-color);
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+}
+.avatar-option {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    background-color: var(--bg-app);
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+.avatar-option:hover {
+    transform: scale(1.1);
+}
+.avatar-option.selected {
+    border-color: var(--primary-color);
+    background-color: var(--primary-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: var(--text-on-primary);
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.setup-footer {
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Image zoom modal */
+.image-modal-content {
+    position: relative;
+    max-width: 85%;
+    max-height: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.image-modal-content img {
+    max-width: 100%;
+    max-height: calc(100vh - 150px);
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.close-modal {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.download-btn {
+    margin-top: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+.download-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.6; }
+}
+@keyframes typingPulse {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes scaleIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+@keyframes slideUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* ==========================================
+   EXCEL SHEET SPECIFIC OVERRIDES & STYLES
+   Only active when .theme-excel is on <body>
+   ========================================== */
+
+/* Show ribbon only in Excel mode */
+.excel-ribbon-container,
+.excel-headers,
+.excel-formula-bar-container {
+    display: none;
+}
+
+.theme-excel .excel-ribbon-container {
+    display: block;
+    background-color: #f3f2f1;
+    border-bottom: 1px solid #d2d0ce;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #323130;
+}
+.excel-window-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #605e5c;
+    background-color: #ffffff;
+    border-bottom: 1px solid #edebe9;
+}
+.excel-title-icon {
+    width: 14px;
+    height: 14px;
+}
+.excel-tabs {
+    display: flex;
+    background-color: #f3f2f1;
+    padding-left: 20px;
+    border-bottom: 1px solid #edebe9;
+}
+.excel-tab {
+    padding: 6px 16px;
+    font-size: 12px;
+    cursor: pointer;
+    color: #323130;
+    border: 1px solid transparent;
+    border-bottom: none;
+}
+.excel-tab:hover {
+    background-color: #edebe9;
+}
+.excel-tab.active {
+    background-color: #ffffff;
+    border-color: #d2d0ce;
+    border-bottom: 1px solid #ffffff;
+    font-weight: 600;
+    color: #107c41;
+}
+
+.excel-ribbon {
+    display: flex;
+    padding: 6px 12px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #d2d0ce;
+    gap: 15px;
+    align-items: stretch;
+}
+.ribbon-group {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #edebe9;
+    padding-right: 15px;
+    justify-content: space-between;
+}
+.ribbon-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.ribbon-subgroup {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.ribbon-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    color: #323130;
+    min-width: 50px;
+}
+.ribbon-btn i {
+    font-size: 16px;
+    color: #107c41;
+    margin-bottom: 4px;
+}
+.ribbon-btn-sm {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 2px 6px;
+    font-size: 11px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.ribbon-btn-sm:hover, .ribbon-btn:hover {
+    background-color: #f3f2f1;
+}
+.ribbon-btn-sm.bold { font-weight: bold; }
+.ribbon-btn-sm.italic { font-style: italic; }
+.ribbon-btn-sm.underline { text-decoration: underline; }
+.excel-select {
+    padding: 2px 4px;
+    font-size: 11px;
+    border: 1px solid #d2d0ce;
+    outline: none;
+    width: 90px;
+}
+.excel-select-sm {
+    padding: 2px 4px;
+    font-size: 11px;
+    border: 1px solid #d2d0ce;
+    outline: none;
+    width: 45px;
+}
+.ribbon-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.mt-5 { margin-top: 5px; }
+.ribbon-btn-text {
+    font-size: 11px;
+    background: none;
+    border: 1px solid #d2d0ce;
+    padding: 2px 8px;
+    cursor: pointer;
+    border-radius: 2px;
+}
+.ribbon-btn-text:hover {
+    background-color: #f3f2f1;
+}
+.group-label {
+    font-size: 10px;
+    color: #797775;
+    text-align: center;
+    margin-top: 6px;
+}
+
+/* Formula bar styles in Excel Theme */
+.theme-excel .excel-formula-bar-container {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-bottom: 1px solid #d2d0ce;
+    height: 30px;
+    padding: 2px 10px;
+    font-size: 12px;
+}
+.excel-cell-address {
+    width: 60px;
+    text-align: center;
+    border-right: 1px solid #edebe9;
+    font-weight: 600;
+    color: #323130;
+    font-family: Consolas, monospace;
+}
+.excel-formula-icon {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-weight: bold;
+    color: #8c8c8c;
+    padding: 0 10px;
+    border-right: 1px solid #edebe9;
+    user-select: none;
+}
+.excel-formula-input-wrapper {
+    flex: 1;
+    padding-left: 10px;
+}
+.excel-formula-input-wrapper input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: #323130;
+}
+
+/* Column headers in Excel Theme */
+.theme-excel .excel-headers {
+    display: flex;
+    background-color: #f3f2f1;
+    border-bottom: 1px solid #c8c6c4;
+    height: 25px;
+    user-select: none;
+}
+.excel-row-num-header {
+    width: 40px;
+    border-right: 1px solid #c8c6c4;
+    background-color: #f3f2f1;
+    flex-shrink: 0;
+}
+.excel-col-header {
+    border-right: 1px solid #c8c6c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #595959;
+    font-weight: normal;
+}
+.excel-col-header.time-col { width: 100px; flex-shrink: 0; }
+.excel-col-header.sender-col { width: 150px; flex-shrink: 0; }
+.excel-col-header.content-col { flex: 1; justify-content: flex-start; padding-left: 12px; }
+.excel-col-header.status-col { width: 100px; flex-shrink: 0; }
+
+/* Excel Mode - Main message area adjustments */
+.theme-excel .messages-container {
+    padding: 0;
+    gap: 0;
+    background-color: #ffffff;
+}
+
+/* Excel Sheet Rows */
+.excel-row {
+    display: flex;
+    border-bottom: 1px solid #e0e0e0;
+    min-height: 26px;
+    align-items: stretch;
+    transition: background-color 0.1s;
+}
+.excel-row:hover {
+    background-color: #f3f2f1;
+}
+.excel-row-num {
+    width: 40px;
+    background-color: #f3f2f1;
+    border-right: 1px solid #c8c6c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #595959;
+    flex-shrink: 0;
+    user-select: none;
+}
+.excel-cell {
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    padding: 4px 8px;
+    color: #333333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.excel-cell.time-cell {
+    width: 100px;
+    justify-content: center;
+    color: #797775;
+    flex-shrink: 0;
+}
+.excel-cell.sender-cell {
+    width: 150px;
+    font-weight: 600;
+    color: #107c41;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.excel-cell.content-cell {
+    flex: 1;
+    white-space: normal;
+    word-break: break-all;
+    line-height: 1.4;
+    display: block; /* So block elements like images fit inside */
+    padding: 6px 12px;
+}
+.excel-cell.status-cell {
+    width: 100px;
+    justify-content: center;
+    color: #107c41;
+    font-weight: 500;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* Images and Emoji in Excel Cells */
+.excel-cell .message-image {
+    max-height: 100px;
+    max-width: 180px;
+    margin-top: 2px;
+    border-radius: 2px;
+    border: 1px solid #d2d0ce;
+}
+.excel-avatar-badge {
+    width: 18px;
+    height: 18px;
+    background-color: #e1f5fe;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+/* System row in Excel */
+.excel-row.system-row {
+    background-color: #fff8e1;
+}
+.excel-row.system-row .excel-cell.content-cell {
+    color: #b78103;
+    font-style: italic;
+}
+
+/* Excel Selected Cell Border Effect */
+.excel-row:focus-within {
+    outline: none;
+}
+.excel-row.selected-cell-row .excel-cell.content-cell {
+    position: relative;
+    box-shadow: inset 0 0 0 2px #107c41;
+}
+.excel-row.selected-cell-row .excel-row-num,
+.theme-excel .excel-headers .excel-col-header.selected-col {
+    background-color: #d8ebd4;
+    color: #107c41;
+    font-weight: 600;
+}
+
+/* Customize Input area for Excel */
+.theme-excel .chat-input-area {
+    padding: 10px 12px 12px;
+    background-color: #f3f2f1;
+    border-top: 1px solid #d2d0ce;
+}
+.theme-excel .chat-form textarea {
+    border-radius: 2px;
+    border-color: #edebe9;
+    padding: 8px 10px;
+    font-size: 12px;
+    background-color: #ffffff;
+}
+.theme-excel .chat-form textarea:focus {
+    border-color: #107c41;
+    box-shadow: 0 0 0 1px #107c41;
+}
+.theme-excel .send-btn {
+    border-radius: 2px;
+    background-color: #107c41;
+    height: 38px;
+    width: 60px;
+}
+.theme-excel .send-btn:hover {
+    background-color: #0b592e;
+}
+.theme-excel .tool-btn {
+    border-radius: 2px;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+}
+.theme-excel .tool-btn:hover {
+    background-color: #edebe9;
+    color: #107c41;
+}
+.theme-excel .attachment-preview {
+    border-radius: 2px;
+    border-color: #d2d0ce;
+}
+.theme-excel .preview-thumbnail-container {
+    width: 24px;
+    height: 24px;
+}
+.theme-excel .preview-thumbnail-container img {
+    border-radius: 1px;
+}
+
+/* Adjust general layouts for mobile */
+@media (max-width: 768px) {
+    body {
+        font-size: 13px;
+    }
+    .app-sidebar {
+        display: none; /* Can toggle via button if needed, keep simple for layout */
+    }
+    .theme-btn span {
+        display: none;
+    }
+    .excel-col-header.time-col, .excel-cell.time-cell {
+        width: 60px;
+    }
+    .excel-col-header.sender-col, .excel-cell.sender-cell {
+        width: 100px;
+    }
+    .message-wrapper {
+        max-width: 90%;
+    }
+    .excel-ribbon-container {
+        display: none !important; /* Hide ribbon on small screens */
+    }
+}
